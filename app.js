@@ -1270,7 +1270,7 @@
     const hasMore = filtered.length > state.visibleOrdersLimit;
 
     container.innerHTML = visibleOrders.map(order => {
-      const isPending = order.status === 'pending';
+      const isPending = ['pending', 'processing', 'failed', 'cancelled'].includes(order.status);
       const isBooked = ['booked', 'awb_assigned', 'shipped', 'processed'].includes(order.status);
       const itemsList = order.items && order.items.length > 0
         ? order.items.map(i => `${i.name || i.sku || 'Item'} (x${i.quantity || 1})`).join(', ')
